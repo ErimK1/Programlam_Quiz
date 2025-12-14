@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Programlama 1 - Python Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #3949ab;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 900px;
+            margin: 20px auto 40px;
+            background: white;
+            padding: 20px 25px 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #283593;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 5px;
+        }
+        .question {
+            margin: 15px 0;
+            padding: 10px 12px;
+            border-radius: 6px;
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+        }
+        .question p {
+            margin: 0 0 8px;
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 3px 0;
+            cursor: pointer;
+        }
+        .result-area {
+            margin-top: 25px;
+            padding: 15px;
+            border-radius: 6px;
+            background: #e8eaf6;
+            border: 1px solid #c5cae9;
+        }
+        .btn {
+            background: #3949ab;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #303f9f;
+        }
+        .correct {
+            border-color: #4caf50 !important;
+            background: #e8f5e9 !important;
+        }
+        .incorrect {
+            border-color: #e53935 !important;
+            background: #ffebee !important;
+        }
+        .small {
+            font-size: 13px;
+            color: #555;
+        }
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Programlama 1 - Python Quiz</h1>
+    <p>Temel konular: Değer İsimlendirme, input, int/float, String, Operatörler, Koşullar, Mantıksal Operatörler</p>
+</header>
+
+<main>
+    <form id="quizForm">
+
+        <!-- 1. Bölüm: Değer İsimlendirme -->
+        <h2>1. Değer İsimlendirme</h2>
+
+        <div class="question" data-answer="b">
+            <p>1) Aşağıdakilerden hangisi Python'da GEÇERLİ bir değişken ismidir?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> 1sayi</label>
+                <label><input type="radio" name="q1" value="b"> sayi_1</label>
+                <label><input type="radio" name="q1" value="c"> for</label>
+                <label><input type="radio" name="q1" value="d"> sayi-1</label>
+            </div>
+            <span class="small">İpucu: Değişkenler rakamla başlayamaz, özel karakter içeremez, anahtar kelime olamaz.</span>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p>2) Aşağıdaki değişken isimlerinden hangisi KÖTÜ pratik olarak kabul edilir (ama söz dizimi olarak hatalı değildir)?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> toplam_not</label>
+                <label><input type="radio" name="q2" value="b"> ogrenci_sayisi</label>
+                <label><input type="radio" name="q2" value="c"> x</label>
+                <label><input type="radio" name="q2" value="d"> sinav_ortalama</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="d">
+            <p>3) Aşağıdakilerden hangisi Python değişken isimlendirme kurallarından BİRİ DEĞİLDİR?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Türkçe karakter kullanmamak önerilir.</label>
+                <label><input type="radio" name="q3" value="b"> Harf veya _ (alt çizgi) ile başlamalıdır.</label>
+                <label><input type="radio" name="q3" value="c"> Boşluk içeremez.</label>
+                <label><input type="radio" name="q3" value="d"> Sadece büyük harfle yazılması zorunludur.</label>
+            </div>
+        </div>
+
+        <!-- 2. Bölüm: input() -->
+        <h2>2. Kullanıcıdan Veri Alma (input)</h2>
+
+        <div class="question" data-answer="a">
+            <p>4) Kullanıcıdan isim almak için doğru kullanım hangisidir?</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> isim = input("İsminizi girin: ")</label>
+                <label><input type="radio" name="q4" value="b"> input = isim("İsminizi girin: ")</label>
+                <label><input type="radio" name="q4" value="c"> isim("İsminizi girin: ") = input</label>
+                <label><input type="radio" name="q4" value="d"> input("İsminizi girin: ", isim)</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="b">
+            <p>5) `input()` fonksiyonunun dönüş tipi (type) varsayılan olarak nedir?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> int</label>
+                <label><input type="radio" name="q5" value="b"> str</label>
+                <label><input type="radio" name="q5" value="c"> float</label>
+                <label><input type="radio" name="q5" value="d"> bool</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p>6) Aşağıdaki kodlardan hangisi kullanıcıdan isim alıp ekrana yazdırır?</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> print(input) = "İsminizi girin: "</label>
+                <label><input type="radio" name="q6" value="b"> isim = "İsminizi girin: "; print(isim)</label>
+                <label><input type="radio" name="q6" value="c"> isim = input("İsminizi girin: "); print(isim)</label>
+                <label><input type="radio" name="q6" value="d"> isim = input; print("İsminizi girin: ")</label>
+            </div>
+        </div>
+
+        <!-- 3. Bölüm: int(), float() -->
+        <h2>3. Sayısal Veri Alma (int(), float())</h2>
+
+        <div class="question" data-answer="d">
+            <p>7) Kullanıcıdan yaş bilgisini tam sayı (int) olarak almak için hangisi DOĞRUDUR?</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> yas = input(int("Yaşınızı girin: "))</label>
+                <label><input type="radio" name="q7" value="b"> yas = int; input("Yaşınızı girin: ")</label>
+                <label><input type="radio" name="q7" value="c"> yas = int "Yaşınızı girin: "</label>
+                <label><input type="radio" name="q7" value="d"> yas = int(input("Yaşınızı girin: "))</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="a">
+            <p>8) Kullanıcıdan ondalıklı sayı alıp float'a çevirmek için hangisi DOĞRU?</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> sayi = float(input("Ondalıklı sayı: "))</label>
+                <label><input type="radio" name="q8" value="b"> sayi = input(float("Ondalıklı sayı: "))</label>
+                <label><input type="radio" name="q8" value="c"> sayi = float "Ondalıklı sayı: "</label>
+                <label><input type="radio" name="q8" value="d"> sayi = int(input("Ondalıklı sayı: "))</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="c">
+            <p>9) Aşağıdaki ifadelerden hangisi HATALI olma olasılığı en yüksektir?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> sayi = int("25")</label>
+                <label><input type="radio" name="q9" value="b"> sayi = float("3.14")</label>
+                <label><input type="radio" name="q9" value="c"> sayi = int("merhaba")</label>
+                <label><input type="radio" name="q9" value="d"> sayi = float("2")</label>
+            </div>
+            <span class="small">İpucu: int() ve float() sadece sayısal string'leri dönüştürebilir.</span>
+        </div>
+
+        <!-- 4. Bölüm: String Kullanımı -->
+        <h2>4. String'in Kullanım Çeşitleri</h2>
+
+        <div class="question" data-answer="b">
+            <p>10) Aşağıdaki string birleştirme (concatenation) işlemlerinden hangisi DOĞRUDUR?</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> "Merhaba" + 5</label>
+                <label><input type="radio" name="q10" value="b"> "Merhaba" + " " + "Dünya"</label>
+                <label><input type="radio" name="q10" value="c"> "Merhaba" - "Dünya"</label>
+                <label><input type="radio" name="q10" value="d"> "Merhaba" * "Dünya"</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="a">
+            <p>11) Aşağıdaki kod parçasının çıktısı nedir?</p>
+            <pre class="small">
+metin = "Python"
+print(metin[0])
+            </pre>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> P</label>
+                <label><input type="radio" name="q11" value="b"> y</label>
+                <label><input type="radio" name="q11" value="c"> Py</label>
+                <label><input type="radio" name="q11" value="d"> Python</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="d">
+            <p>12) Hangisi çok satırlı (multi-line) string tanımlamak için kullanılabilir?</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> 'Metin</label>
+                <label><input type="radio" name="q12" value="b"> "Metin</label>
+                <label><input type="radio" name="q12" value="c"> # Metin</label>
+                <label><input type="radio" name="q12" value="d"> """Metin"""</label>
+            </div>
+        </div>
+
+        <!-- 5. Bölüm: Aritmetik Operatörler -->
+        <h2>5. Aritmetik Operatörler (+, -, *, /)</h2>
+
+        <div class="question" data-answer="c">
+            <p>13) Aşağıdaki işlemin sonucu nedir?</p>
+            <pre class="small">
+a = 10
+b = 3
+print(a / b)
+            </pre>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> 3</label>
+                <label><input type="radio" name="q13" value="b"> 3.0</label>
+                <label><input type="radio" name="q13" value="c"> 3.3333333333 (yaklaşık)</label>
+                <label><input type="radio" name="q13" value="d"> Hata verir</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="b">
+            <p>14) Aşağıdakilerden hangisi TAM BÖLME (bölümün tam kısmı) operatörüdür?</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> /</label>
+                <label><input type="radio" name="q14" value="b"> //</label>
+                <label><input type="radio" name="q14" value="c"> %</label>
+                <label><input type="radio" name="q14" value="d"> **</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="d">
+            <p>15) Aşağıdaki işlemin sonucu nedir?</p>
+            <pre class="small">
+print(2 ** 3)
+            </pre>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> 5</label>
+                <label><input type="radio" name="q15" value="b"> 6</label>
+                <label><input type="radio" name="q15" value="c"> 23</label>
+                <label><input type="radio" name="q15" value="d"> 8</label>
+            </div>
+        </div>
+
+        <!-- 6. Bölüm: Koşullar ve Mantıksal Operatörler -->
+        <h2>6. Koşul Yapıları (if, elif, else) ve Mantıksal Operatörler (and, or)</h2>
+
+        <div class="question" data-answer="a">
+            <p>16) Aşağıdaki if yapılarından hangisi DOĞRU yazılmıştır?</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> if sayi > 0:\n    print("Pozitif")</label>
+                <label><input type="radio" name="q16" value="b"> if sayi > 0\nprint("Pozitif")</label>
+                <label><input type="radio" name="q16" value="c"> if (sayi > 0)\n    print("Pozitif") else</label>
+                <label><input type="radio" name="q16" value="d"> if sayi > 0: print("Pozitif") else:</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="d">
+            <p>17) Aşağıdaki mantıksal ifadelerden hangisi “sayi 0 ile 100 arasında” demektir? (0 ve 100 hariç)</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> sayi > 0 or sayi < 100</label>
+                <label><input type="radio" name="q17" value="b"> sayi &lt; 0 and sayi &gt; 100</label>
+                <label><input type="radio" name="q17" value="c"> sayi &lt; 0 or sayi &gt; 100</label>
+                <label><input type="radio" name="q17" value="d"> sayi > 0 and sayi < 100</label>
+            </div>
+        </div>
+
+        <div class="question" data-answer="b">
+            <p>18) Aşağıdaki kod çalıştığında, kullanıcı 18 girerse ne yazdırılır?</p>
+            <pre class="small">
+yas = int(input("Yaşınız: "))
+if yas >= 18:
+    print("Reşitsiniz")
+else:
+    print("Reşit değilsiniz")
+            </pre>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> Reşit değilsiniz</label>
+                <label><input type="radio" name="q18" value="b"> Reşitsiniz</label>
+                <label><input type="radio" name="q18" value="c"> Hata verir</label>
+                <label><input type="radio" name="q18" value="d"> Hiçbir şey yazdırmaz</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="checkAnswers()">Cevapları Kontrol Et</button>
+
+        <div class="result-area" id="resultArea" style="display:none;">
+            <h3>Sonuç</h3>
+            <p id="scoreText"></p>
+            <p id="detailText" class="small"></p>
+        </div>
+    </form>
+</main>
+
+<footer>
+    Programlama 1 - Python Temel Konular Quiz | Hazırlayan: ChatLLM Asistanı
+</footer>
+
+<script>
+function checkAnswers() {
+    const questions = document.querySelectorAll('.question');
+    let correctCount = 0;
+    let total = questions.length;
+
+    questions.forEach((q, index) => {
+        q.classList.remove('correct', 'incorrect');
+
+        const correct = q.getAttribute('data-answer');
+        const name = 'q' + (index + 1);
+        const selected = document.querySelector('input[name="' + name + '"]:checked');
+
+        if (selected && selected.value === correct) {
+            correctCount++;
+            q.classList.add('correct');
+        } else {
+            q.classList.add('incorrect');
+        }
+    });
+
+    const percentage = Math.round((correctCount / total) * 100);
+    const resultArea = document.getElementById('resultArea');
+    const scoreText = document.getElementById('scoreText');
+    const detailText = document.getElementById('detailText');
+
+    scoreText.textContent = `Doğru sayısı: ${correctCount} / ${total} (${percentage}%)`;
+
+    let seviye;
+    if (percentage === 100) {
+        seviye = "Mükemmel! Bu konulara çok hakimsin, rahatlıkla devam edebilirsin.";
+    } else if (percentage >= 80) {
+        seviye = "Gayet iyi! Birkaç küçük tekrar ile konular tam oturur.";
+    } else if (percentage >= 50) {
+        seviye = "Fena değil, ama bazı konuları (özellikle yanlış yaptıklarını) tekrar etmen iyi olur.";
+    } else {
+        seviye = "Temel konularda eksiklerin var. Not alıp, her başlığı tek tek tekrar etmeni öneririm.";
+    }
+
+    detailText.textContent = seviye;
+    resultArea.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
